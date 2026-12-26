@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Grau — Restaurante da Família | Reservas, lista de espera e aniversário</title>
+<meta name="description" content="Escolha a unidade, reserve em 3 passos, entre na lista de espera de hoje ou monte o aniversário da família. Preços e regras transparentes. Prévia demonstrativa com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header id="cabecalho">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Zero Grau <span>Restaurante da Família</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#unidades">Unidades</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#aniversario">Aniversário</a>
+      <a href="#precos">Preços e regras</a>
+      <a class="botao-nav" href="#reservar">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-conteudo">
+      <span class="selo">Prévia demonstrativa — dados fictícios</span>
+      <h1>A mesa da família, reservada sem complicação.</h1>
+      <p class="sub">Três unidades, preço por pessoa na tela e regra clara antes de confirmar. Reserve em 3 passos, entre na lista de espera de hoje ou monte o aniversário da criançada.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-amarelo" href="#unidades">Escolher minha unidade</a>
+        <a class="btn btn-claro" href="#aniversario">Fazer aniversário aqui</a>
+      </div>
+      <div class="hero-fatos">
+        <span><b>3 unidades</b> fictícias nesta prévia</span>
+        <span>Terça a domingo, <b>17h–23h</b></span>
+        <span>Pacotes a partir de <b>R$ 49</b> por pessoa</span>
+        <span>Criança até 5 anos <b>não paga</b> o pacote</span>
+      </div>
+    </div>
+    <figure class="hero-foto-caixa">
+      <img class="hero-foto" src="img/prato.webp" alt="Prato da casa servido para compartilhar em família, visto de cima">
+    </figure>
+  </section>
+
+  <!-- HUB POR UNIDADE -->
+  <section class="hub" id="unidades">
+    <div class="wrap">
+      <p class="eyebrow">Nossas unidades</p>
+      <h2>Escolha a unidade e o que você quer fazer</h2>
+      <p class="lead">Cada unidade tem sua própria lotação por horário — o que aparece esgotado numa pode estar livre na outra. Endereços e dados são fictícios, criados para esta prévia.</p>
+      <div class="grade-unidades" id="grade-unidades"></div>
+      <p class="hub-nota">O WhatsApp está <b>desativado nesta prévia</b>: nenhum botão aqui envia mensagem nem reserva para restaurante de verdade.</p>
+    </div>
+  </section>
+
+  <!-- FLUXO DE RESERVA EM 3 PASSOS -->
+  <section class="fluxo" id="reservar">
+    <div class="wrap">
+      <p class="eyebrow">Reserva em 3 passos</p>
+      <h2 id="fluxo-titulo">Reserve sua mesa</h2>
+      <p class="lead">Passo 1: unidade, data e pessoas. Passo 2: horário, com os esgotados riscados. Passo 3: seus dados, o pacote e a confirmação com código.</p>
+
+      <ol class="passos-indicador" id="passos-indicador" aria-label="Progresso da reserva">
+        <li data-passo="1"><span class="passo-bolha">1</span> Unidade, data e pessoas</li>
+        <li data-passo="2"><span class="passo-bolha">2</span> Horário</li>
+        <li data-passo="3"><span class="passo-bolha">3</span> Dados e pacote</li>
+      </ol>
+
+      <form class="fluxo-cartao" id="form-reserva" novalidate>
+        <!-- PASSO 1 -->
+        <div class="painel-passo" id="painel-passo-1">
+          <h3>1 · Onde, quando e quantos?</h3>
+          <div class="campo">
+            <label>Unidade</label>
+            <div class="unidades-escolha" id="escolha-unidade" role="radiogroup" aria-label="Unidade"></div>
+          </div>
+          <div class="campos">
+            <div class="campo" id="campo-data">
+              <label for="data">Data</label>
+              <input type="date" id="data" name="data">
+              <p class="erro">Escolha uma data de hoje até os próximos 90 dias.</p>
+            </div>
+            <div class="campo">
+              <label>Quantas pessoas pagantes?</label>
+              <div class="stepper">
+                <button type="button" id="menos" aria-label="Diminuir número de pessoas">−</button>
+                <span class="qtd" id="qtd-pessoas">4</span><span class="qtd-rotulo">pessoas</span>
+                <button type="button" id="mais" aria-label="Aumentar número de pessoas">+</button>
+                <input type="range" id="slider-pessoas" min="1" max="60" step="1" value="4" aria-label="Número de pessoas">
+              </div>
+              <p class="ajuda">Criança até 5 anos não entra nessa conta — avise na chegada para a cadeirinha.</p>
+            </div>
+          </div>
+          <div class="campo">
+            <label>Qual é a ocasião? <small>(ajuda a preparar a mesa)</small></label>
+            <div class="pilulas" id="opcoes-ocasiao"></div>
+          </div>
+          <div class="fluxo-acoes">
+            <button class="btn btn-amarelo" type="button" id="btn-passo1">Ver horários livres</button>
+          </div>
+        </div>
+
+        <!-- PASSO 2 -->
+        <div class="painel-passo oculto" id="painel-passo-2">
+          <h3>2 · Escolha o horário</h3>
+          <p class="resumo-escolha" id="resumo-passo2"></p>
+          <div class="campo horarios-campo" id="campo-horario">
+            <label>Horários <small id="horarios-legenda"></small></label>
+            <div class="horarios" id="horarios" role="radiogroup" aria-label="Horários disponíveis"></div>
+            <p class="horarios-estado" id="horarios-estado" role="status">Carregando horários…</p>
+            <p class="erro">Escolha um horário com lugares para o seu grupo.</p>
+          </div>
+          <p class="ajuda">Horário <s>riscado</s> está esgotado para o tamanho do seu grupo nesta unidade. A lotação é real, calculada pelo servidor a partir das reservas ativas.</p>
+          <div class="fluxo-acoes">
+            <button class="btn btn-ghost" type="button" id="btn-voltar1">Voltar</button>
+            <button class="btn btn-amarelo" type="button" id="btn-passo2">Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASSO 3 -->
+        <div class="painel-passo oculto" id="painel-passo-3">
+          <h3>3 · Seus dados e o pacote</h3>
+          <p class="resumo-escolha" id="resumo-passo3"></p>
+          <div class="est-grade">
+            <div>
+              <div class="campos">
+                <div class="campo" id="campo-nome">
+                  <label for="nome">Seu nome</label>
+                  <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como a casa vai te chamar">
+                  <p class="erro">Conta pra gente o seu nome, para a mesa ficar no nome certo.</p>
+                </div>
+                <div class="campo" id="campo-telefone">
+                  <label for="telefone">Telefone <small>(com DDD)</small></label>
+                  <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(21) 90000-0000">
+                  <p class="erro">Informe um telefone com DDD — é com ele que você consulta a reserva depois.</p>
+                </div>
+              </div>
+              <div class="campo">
+                <label>Pacote <small>(preço por pessoa, sem surpresa)</small></label>
+                <div class="cartoes" id="opcoes-pacote"></div>
+              </div>
+              <div class="campo">
+                <label>Quanto tempo de mesa?</label>
+                <div class="duracoes" id="opcoes-duracao"></div>
+                <p class="info-duracao" id="info-duracao"></p>
+              </div>
+              <div class="campo">
+                <label>Extras <small>(opcionais)</small></label>
+                <div class="extras" id="opcoes-extras"></div>
+              </div>
+            </div>
+
+            <div class="pre-pedido-caixa" id="pre-pedido-caixa">
+                <h4>Pré-pedido do cardápio <small>(opcional)</small></h4>
+                <ul id="pre-pedido-lista"></ul>
+                <p class="ajuda" id="pre-pedido-vazio">Nada escolhido ainda. <a href="#cardapio">Ver o cardápio virtual</a> e tocar em + nos itens.</p>
+              </div>
+            <aside class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+              <h3 id="resumo-titulo">Resumo da reserva</h3>
+              <p class="contexto" id="resumo-contexto"></p>
+              <ul class="linhas" id="linhas"></ul>
+              <div class="taxa-linha">
+                <label><input type="checkbox" id="taxa-servico" checked> Taxa de serviço (10%)</label>
+                <span class="amt" id="taxa">—</span>
+              </div>
+              <div class="total-bloco">
+                <p class="total-rotulo">Total estimado</p>
+                <span class="total-grande" id="total-grande">R$ 0,00</span>
+                <p class="por-pessoa"><span id="por-pessoa">R$ 0,00</span> por pessoa</p>
+              </div>
+              <p class="nota" id="resumo-nota">Estimativa calculada pelo servidor — o valor final é confirmado pela casa.</p>
+            </aside>
+          </div>
+
+          <p class="mensagem" id="reserva-mensagem" role="alert"></p>
+          <div class="fluxo-acoes">
+            <button class="btn btn-ghost" type="button" id="btn-voltar2">Voltar</button>
+            <button class="btn btn-amarelo" type="submit" id="btn-reservar">Confirmar reserva</button>
+            <button class="btn btn-whats" type="button" disabled aria-disabled="true">Enviar pelo WhatsApp (desativado na prévia)</button>
+          </div>
+          <p class="aviso-previa">Isto é uma prévia demonstrativa: a reserva é registrada neste sistema local de demonstração e gera um código real aqui dentro, mas nada é enviado a restaurante nenhum. Tolerância de 15 minutos e cancelamento sem custo até 24h antes — <a href="#precos">veja as regras</a>.</p>
+        </div>
+      </form>
+
+      <div class="consulta consulta-cartao">
+        <h3>Já reservou?</h3>
+        <p>Consulte o andamento com o código da reserva e o telefone informado.</p>
+        <div class="consulta-grade">
+          <div class="campo">
+            <label for="consulta-codigo">Código</label>
+            <input type="text" id="consulta-codigo" placeholder="ZG-XXXXXX" autocomplete="off" autocapitalize="characters">
+          </div>
+          <div class="campo">
+            <label for="consulta-telefone">Telefone</label>
+            <input type="tel" id="consulta-telefone" autocomplete="tel" inputmode="tel" placeholder="(21) 90000-0000">
+          </div>
+          <button class="btn btn-ghost" type="button" id="btn-consultar">Consultar</button>
+        </div>
+        <p class="consulta-resultado" id="consulta-resultado" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA DE ESPERA DO DIA -->
+  <section class="espera" id="lista-espera">
+    <div class="wrap espera-grade">
+      <div>
+        <p class="eyebrow">Lista de espera de hoje</p>
+        <h2>Sem reserva para hoje? Entre na fila</h2>
+        <p class="lead">A fila vale <b>só para hoje</b>, na unidade escolhida, por ordem de chegada. Você recebe um código e a sua posição na hora — e pode consultar a posição quando quiser.</p>
+        <ul class="regras-mini">
+          <li>Chamamos <b>pelo nome na porta</b> (WhatsApp desativado nesta prévia).</li>
+          <li>Se o mesmo telefone entrar de novo na mesma unidade, mostramos a posição que você já tem — sem duplicar na fila.</li>
+          <li>Grupo maior que a capacidade da unidade não entra na fila; nesse caso, reserve para outro dia.</li>
+        </ul>
+      </div>
+      <form class="espera-cartao" id="form-espera" novalidate>
+        <h3>Entrar na fila de hoje</h3>
+        <div class="campo">
+          <label for="espera-unidade">Unidade</label>
+          <select id="espera-unidade"></select>
+        </div>
+        <div class="campos">
+          <div class="campo" id="campo-espera-nome">
+            <label for="espera-nome">Seu nome</label>
+            <input type="text" id="espera-nome" autocomplete="name" placeholder="Nome para chamar na porta">
+            <p class="erro">Informe o nome para chamarmos na porta.</p>
+          </div>
+          <div class="campo" id="campo-espera-telefone">
+            <label for="espera-telefone">Telefone <small>(com DDD)</small></label>
+            <input type="tel" id="espera-telefone" autocomplete="tel" inputmode="tel" placeholder="(21) 90000-0000">
+            <p class="erro">Informe um telefone com DDD.</p>
+          </div>
+        </div>
+        <div class="campo" id="campo-espera-pessoas">
+          <label for="espera-pessoas">Quantas pessoas?</label>
+          <input type="number" id="espera-pessoas" min="1" max="60" step="1" value="4" inputmode="numeric">
+          <p class="erro">Informe um grupo de 1 a 60 pessoas.</p>
+        </div>
+        <p class="mensagem" id="espera-mensagem" role="alert"></p>
+        <button class="btn btn-amarelo btn-larga" type="submit" id="btn-espera">Entrar na lista de espera de hoje</button>
+        <div class="espera-resultado oculto" id="espera-resultado" role="status"></div>
+        <div class="consulta espera-consulta">
+          <h3>Já está na fila?</h3>
+          <div class="consulta-grade">
+            <div class="campo">
+              <label for="espera-codigo">Código</label>
+              <input type="text" id="espera-codigo" placeholder="LE-XXXXXX" autocomplete="off" autocapitalize="characters">
+            </div>
+            <div class="campo">
+              <label for="espera-consulta-telefone">Telefone</label>
+              <input type="tel" id="espera-consulta-telefone" autocomplete="tel" inputmode="tel" placeholder="(21) 90000-0000">
+            </div>
+            <button class="btn btn-ghost" type="button" id="btn-espera-consultar">Ver posição</button>
+          </div>
+          <p class="consulta-resultado" id="espera-consulta-resultado" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ANIVERSÁRIO -->
+  <section class="aniversario" id="aniversario">
+    <div class="wrap">
+      <p class="eyebrow">Aniversário na casa</p>
+      <h2>Festa de aniversário com preço fechado por pessoa</h2>
+      <p class="lead">Três pacotes de festa com tudo escrito: preço por pessoa, o que inclui, mínimo de convidados e quanto custa a hora extra. Sem orçamento escondido nem “chama no WhatsApp para saber o valor”.</p>
+      <div class="grade-festa" id="grade-festa"></div>
+
+      <form class="festa-cartao" id="form-aniversario" novalidate>
+        <h3>Montar a festa</h3>
+        <p class="resumo-escolha" id="aniv-resumo-escolha"></p>
+        <div class="campos">
+          <div class="campo">
+            <label for="aniv-unidade">Unidade</label>
+            <select id="aniv-unidade"></select>
+          </div>
+          <div class="campo" id="campo-aniv-data">
+            <label for="aniv-data">Data da festa</label>
+            <input type="date" id="aniv-data">
+            <p class="erro">Escolha uma data de hoje até os próximos 90 dias.</p>
+          </div>
+          <div class="campo">
+            <label for="aniv-pessoas">Convidados pagantes</label>
+            <input type="number" id="aniv-pessoas" min="1" max="60" step="1" value="20" inputmode="numeric">
+            <p class="ajuda" id="aniv-minimo"></p>
+          </div>
+          <div class="campo" id="campo-aniv-horario">
+            <label for="aniv-horario">Horário de início</label>
+            <select id="aniv-horario"></select>
+            <p class="erro">Escolha um horário com lugares para a festa.</p>
+          </div>
+          <div class="campo" id="campo-aniv-nome">
+            <label for="aniv-nome">Nome do responsável</label>
+            <input type="text" id="aniv-nome" autocomplete="name" placeholder="Quem está organizando">
+            <p class="erro">Informe o nome do responsável pela festa.</p>
+          </div>
+          <div class="campo" id="campo-aniv-telefone">
+            <label for="aniv-telefone">Telefone <small>(com DDD)</small></label>
+            <input type="tel" id="aniv-telefone" autocomplete="tel" inputmode="tel" placeholder="(21) 90000-0000">
+            <p class="erro">Informe um telefone com DDD.</p>
+          </div>
+        </div>
+        <div class="campo">
+          <label>Extras da festa <small>(opcionais)</small></label>
+          <div class="extras" id="aniv-extras"></div>
+        </div>
+        <div class="festa-total">
+          <div>
+            <p class="total-rotulo">Total estimado da festa</p>
+            <span class="total-grande" id="aniv-total">R$ 0,00</span>
+            <p class="por-pessoa"><span id="aniv-por-pessoa">R$ 0,00</span> por pessoa · <span id="aniv-detalhe"></span></p>
+          </div>
+          <label class="taxa-check"><input type="checkbox" id="aniv-taxa" checked> Taxa de serviço (10%)</label>
+        </div>
+        <p class="mensagem" id="aniv-mensagem" role="alert"></p>
+        <div class="fluxo-acoes">
+          <button class="btn btn-amarelo" type="submit" id="btn-aniversario">Reservar o aniversário</button>
+          <button class="btn btn-whats" type="button" disabled aria-disabled="true">Pedir orçamento no WhatsApp (desativado na prévia)</button>
+        </div>
+        <p class="aviso-previa">A reserva de aniversário nasce <b>pendente</b> e a casa confirma em seguida. Tolerância de 15 minutos, cancelamento sem custo até 24h antes e taxa de serviço visível acima — <a href="#precos">regras completas</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PREÇOS, CARDÁPIO E REGRAS -->
+  <section class="precos" id="precos">
+    <div class="wrap">
+      <p class="eyebrow">Preços, cardápio e regras</p>
+      <h2>Tudo na tela, antes de reservar</h2>
+      <p class="lead">Preço por pessoa, hora extra, extras e as regras da casa — o que muito site esconde atrás de formulário, aqui fica público.</p>
+
+      <h3 class="subtitulo-secao">Pacotes para reservar mesa</h3>
+      <div class="tabela-caixa">
+        <table class="tabela-precos" id="tabela-pacotes">
+          <thead><tr><th>Pacote</th><th>Preço por pessoa</th><th>Tempo incluído</th><th>Hora extra</th><th>O que inclui</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 class="subtitulo-secao">Pacotes de aniversário</h3>
+      <div class="tabela-caixa">
+        <table class="tabela-precos" id="tabela-festa">
+          <thead><tr><th>Pacote</th><th>Preço por pessoa</th><th>Mínimo</th><th>Tempo incluído</th><th>Hora extra</th><th>O que inclui</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 class="subtitulo-secao">Extras opcionais</h3>
+      <div class="tabela-caixa">
+        <table class="tabela-precos" id="tabela-extras">
+          <thead><tr><th>Extra</th><th>Preço</th><th>Como cobra</th><th>Detalhe</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="cardapio">
+      <h3 class="subtitulo-secao">Cardápio virtual <small>(prévia demonstrativa — monte o pré-pedido da sua reserva)</small></h3>
+      <div class="cardapio-ferramentas">
+        <input type="search" id="cardapio-busca" placeholder="Buscar prato, ingrediente…" aria-label="Buscar no cardápio">
+        <div class="cardapio-categorias" id="cardapio-categorias" role="group" aria-label="Categorias"></div>
+        <label class="filtro-check"><input type="checkbox" id="filtro-vegetariano"> Vegetariano</label>
+        <label class="filtro-check"><input type="checkbox" id="filtro-sem-gluten"> Sem glúten</label>
+        <label class="filtro-check"><input type="checkbox" id="filtro-picante"> Picante</label>
+      </div>
+      <p class="ajuda" id="cardapio-estado" role="status">Carregando cardápio…</p>
+      <div class="grade-cardapio-virtual" id="grade-cardapio"></div>
+      <div class="pre-pedido-barra oculto" id="pre-pedido-barra">
+        <span id="pre-pedido-resumo"></span>
+        <button class="btn btn-amarelo" type="button" id="pre-pedido-ir">Adicionar à reserva</button>
+      </div>
+      </div>
+
+      <h3 class="subtitulo-secao">Regras da casa, sem letra miúda</h3>
+      <div class="grade-regras" id="grade-regras"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div>
+        <p class="marca">Zero Grau <span>Restaurante da Família</span></p>
+        <p class="rodape-desc">Mesa reservada, fila de hoje e aniversário com preço na tela — nesta prévia, tudo fictício e demonstrativo.</p>
+        <p class="rodape-dono"><a href="painel.html">Área do dono</a></p>
+      </div>
+      <div>
+        <h3>Unidades (fictícias)</h3>
+        <p id="rodape-unidades">Bangu · Campo Grande · Realengo<br>Rio de Janeiro, RJ</p>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <p>Terça a domingo: 17h às 23h<br>Segunda-feira: fechado</p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>Prévia demonstrativa — nenhuma reserva real é enviada a restaurante nenhum. WhatsApp desativado.</span>
+      <span>Zero Grau Restaurante da Família</span>
+    </div>
+  </div>
+</footer>
+
+<div class="barra-mobile" aria-label="Atalhos rápidos">
+  <a class="btn btn-amarelo" href="#reservar">Reservar</a>
+  <a class="btn btn-claro-escuro" href="#lista-espera">Lista de espera</a>
+</div>
+
+<dialog id="confirmacao" aria-labelledby="conf-titulo" tabindex="-1">
+  <div class="conf">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h3 id="conf-titulo">Reserva registrada</h3>
+    <p id="conf-texto">Guarde o código abaixo e o telefone informado — com os dois você consulta o andamento aqui na página. Nesta prévia, nada foi enviado a restaurante nenhum.</p>
+    <div class="codigo"><small>Código da reserva</small><b id="conf-codigo">ZG-XXXXXX</b></div>
+    <dl id="conf-detalhes"></dl>
+    <button class="btn btn-amarelo" type="button" id="conf-nova">Montar outra reserva</button>
+    <button class="btn-fechar" type="button" id="conf-fechar">Fechar</button>
+  </div>
+</dialog>
+
+<script src="comum.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

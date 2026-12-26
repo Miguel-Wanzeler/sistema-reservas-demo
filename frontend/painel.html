@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do dono — Zero Grau Restaurante da Família</title>
+<meta name="description" content="Reservas e lista de espera das unidades: confirme mesas, chame a fila de hoje. Prévia demonstrativa.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="painel-body">
+
+<header class="painel-topo">
+  <div class="wrap">
+    <a class="marca" href="index.html">Zero Grau <span>Restaurante da Família</span></a>
+    <span class="selo">Prévia demonstrativa</span>
+    <div class="quem oculto" id="quem">
+      <span id="quem-email"></span>
+      <button class="btn btn-sair" type="button" id="btn-sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="painel-main">
+  <div class="wrap">
+
+    <!-- LOGIN -->
+    <section id="tela-login" aria-labelledby="login-titulo">
+      <div class="login-cartao">
+        <div class="login-foto">
+          <img src="img/prato.webp" alt="Prato da casa servido para compartilhar em família, visto de cima">
+        </div>
+        <form class="login-form" id="form-login" novalidate>
+          <div>
+            <p class="eyebrow">Área do dono</p>
+            <h2 id="login-titulo">Reservas e fila da casa</h2>
+            <p class="lead">Entre para ver as mesas das unidades, confirmar quem vem, cuidar dos aniversários e chamar a lista de espera de hoje.</p>
+          </div>
+          <div class="campo" id="campo-email">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="username" placeholder="dono@zerograu.example">
+            <p class="erro">Informe o e-mail do dono.</p>
+          </div>
+          <div class="campo" id="campo-senha">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha">
+            <p class="erro">Informe a senha.</p>
+          </div>
+          <p class="mensagem" id="login-mensagem" role="alert"></p>
+          <button class="btn btn-amarelo" type="submit" id="btn-entrar">Entrar no painel</button>
+          <p class="aviso-previa">Prévia demonstrativa: o acesso é o do sistema local de reservas, nada aqui fala com restaurante de verdade.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="tela-painel" class="oculto" aria-labelledby="painel-titulo">
+      <p class="eyebrow">Painel do dono</p>
+      <h1 id="painel-titulo">Reservas</h1>
+      <p class="lead" id="painel-subtitulo">As mesas pedidas pelo site, para confirmar ou cancelar.</p>
+
+      <form class="filtros" id="form-filtros">
+        <div class="campo">
+          <label for="filtro-data">Data</label>
+          <input type="date" id="filtro-data">
+        </div>
+        <div class="campo">
+          <label for="filtro-unidade">Unidade</label>
+          <select id="filtro-unidade">
+            <option value="">Todas as unidades</option>
+            <option value="bangu">Bangu</option>
+            <option value="campo-grande">Campo Grande</option>
+            <option value="realengo">Realengo</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-tipo">Tipo</label>
+          <select id="filtro-tipo">
+            <option value="">Reservas e aniversários</option>
+            <option value="comum">Só reserva comum</option>
+            <option value="aniversario">Só aniversário</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-status">Situação</label>
+          <select id="filtro-status">
+            <option value="">Todas</option>
+            <option value="pendente">Pendentes</option>
+            <option value="confirmada">Confirmadas</option>
+            <option value="cancelada">Canceladas</option>
+          </select>
+        </div>
+        <div class="acoes">
+          <button class="btn btn-ghost" type="button" id="btn-hoje">Hoje</button>
+          <button class="btn btn-ghost" type="button" id="btn-todas-datas">Todas as datas</button>
+          <button class="btn btn-amarelo" type="submit" id="btn-atualizar">Atualizar</button>
+        </div>
+      </form>
+
+      <div class="resumo-dia" id="resumo-dia" aria-label="Resumo das reservas listadas"></div>
+
+      <p class="mensagem" id="painel-mensagem" role="alert"></p>
+      <div class="lista-reservas" id="lista-reservas" aria-live="polite"></div>
+
+      <div class="painel-secao" id="secao-cardapio">
+        <p class="eyebrow">Cardápio virtual</p>
+        <h1>Itens do cardápio</h1>
+        <p class="lead">Edite nome, preço e disponibilidade. Item desligado some do site e não entra em pré-pedido novo. Valores demonstrativos.</p>
+        <form class="filtros" id="form-novo-item">
+          <div class="campo"><label for="novo-nome">Novo item</label><input id="novo-nome" placeholder="Nome do prato"></div>
+          <div class="campo"><label for="novo-categoria">Categoria</label><select id="novo-categoria"></select></div>
+          <div class="campo"><label for="novo-preco">Preço (R$)</label><input id="novo-preco" type="number" min="0" step="0.01" placeholder="39.00"></div>
+          <div class="acoes"><button class="btn btn-amarelo" type="submit">Adicionar item</button></div>
+        </form>
+        <p class="mensagem" id="cardapio-mensagem" role="alert"></p>
+        <div class="lista-reservas" id="lista-cardapio-painel"></div>
+      </div>
+
+      <!-- LISTA DE ESPERA DE HOJE -->
+      <div class="painel-secao">
+        <p class="eyebrow">Lista de espera</p>
+        <h1>Fila de hoje</h1>
+        <p class="lead">Quem entrou na lista de espera pelo site, em ordem de chegada por unidade. Chame pelo nome na porta, marque atendido ou remova da fila.</p>
+
+        <form class="filtros" id="form-filtros-fila">
+          <div class="campo">
+            <label for="fila-unidade">Unidade</label>
+            <select id="fila-unidade">
+              <option value="">Todas as unidades</option>
+              <option value="bangu">Bangu</option>
+              <option value="campo-grande">Campo Grande</option>
+              <option value="realengo">Realengo</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="fila-status">Situação</label>
+            <select id="fila-status">
+              <option value="">Todas</option>
+              <option value="aguardando">Aguardando</option>
+              <option value="chamado">Chamados</option>
+              <option value="atendido">Atendidos</option>
+              <option value="removido">Removidos</option>
+            </select>
+          </div>
+          <div class="acoes">
+            <button class="btn btn-amarelo" type="submit">Atualizar fila</button>
+          </div>
+        </form>
+
+        <div class="resumo-dia" id="resumo-fila" aria-label="Resumo da fila de hoje"></div>
+        <p class="mensagem" id="fila-mensagem" role="alert"></p>
+        <div class="lista-reservas" id="lista-espera-painel" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-fim">
+      <span>Prévia demonstrativa — sistema local de reservas.</span>
+      <span><a href="index.html">Voltar ao site</a></span>
+    </div>
+  </div>
+</footer>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="comum.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

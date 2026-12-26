@@ -1,0 +1,1 @@
+{"$schema":"https://railway.com/railway.schema.json","build":{"builder":"RAILPACK"},"deploy":{"startCommand":"python scripts/criar_dono.py && uvicorn backend.main:app --host 0.0.0.0 --port $PORT","healthcheckPath":"/api/saude","restartPolicyType":"ON_FAILURE"}}

@@ -1,0 +1,9 @@
+# Sistema de Reservas — dependências (versões fixadas p/ reprodutibilidade)
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+argon2-cffi==25.1.0
+
+# Desenvolvimento / testes
+httpx==0.29.0
+pytest==9.2.0
